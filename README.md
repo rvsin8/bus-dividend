@@ -14,6 +14,8 @@ I built this because I wanted a reader to be able to click past the headline and
 
 This is the v13 Next.js source snapshot. The hosted workbench has separate access settings.
 
+**Review preview:** [One line. Two windows.](experiments/evidence-window/README.md) is a separate C++17 frontend for inspecting the M15 SBS data behind this headline.
+
 ## Run
 
 Requires Node 20.9 or newer. The build was checked with Node 24.22.1. Dependencies are locked in package-lock.json.
