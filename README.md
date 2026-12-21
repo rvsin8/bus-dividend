@@ -1,5 +1,7 @@
 # Bus Dividend
 
+> **Current review:** [Route Ledger](https://github.com/rvsin8/bus-dividend/tree/ux/paired-directions-dec21) — documented time-window comparisons with independent data replay; not causal or direction-level evidence. Review commit `a553c277`. This is a separate branch; the default source and any hosted release are not replaced.
+
 <img src="public/bus-editorial.webp" width="200" align="right" alt="Bus Dividend’s illustrated New York bus">
 
 **Did the bus get faster? Start with one route.**
