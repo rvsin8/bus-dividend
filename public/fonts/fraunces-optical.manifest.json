@@ -1,0 +1,18 @@
+{
+  "family": "Fraunces",
+  "source": "https://github.com/google/fonts/blob/main/ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf",
+  "license": "SIL OFL1.1; public/type-study/fraunces-OFL.txt",
+  "weight": 600,
+  "axes": {
+    "opsz": [
+      9,
+      144
+    ],
+    "SOFT": 0,
+    "WONK": 1
+  },
+  "subset": "Latin/Latin extended to024F, punctuation2000\u2013206F, euro, right arrow, minus; other glyphs original full local fallback",
+  "bytes": 44704,
+  "sha256": "18261f67192f47af75fefdb5d684c92e21880be34b59f44223475dfeaeefc229",
+  "ascii_coverage": true
+}

@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.sites-runtime/
+.sites-checkout/
+*.tsbuildinfo
+__pycache__/
+# Keep newly captured lab heaps local. Committed summaries contain serialized metrics.
+docs/next-phase/reliability/**/*.heapsnapshot.gz

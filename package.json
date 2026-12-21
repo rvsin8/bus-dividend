@@ -1,0 +1,43 @@
+{
+  "name": "bus-dividend-nyc",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "next build --webpack",
+    "test": "node --max-old-space-size=256 node_modules/vitest/vitest.mjs run",
+    "data:refresh": "python3 scripts/refresh-release.py",
+    "lint": "node --max-old-space-size=256 node_modules/eslint/bin/eslint.js app components lib scripts --max-warnings=0",
+    "typecheck": "node scripts/typecheck.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "test:browser": "node scripts/verify-browser.mjs",
+    "preview:production": "python3 -m http.server 3018 --bind 127.0.0.1 --directory out",
+    "prebuild": "node scripts/prepare-data.mjs && node scripts/precompute-findings.mjs",
+    "postbuild": "node scripts/finalize-export.mjs",
+    "test:release-soak": "node scripts/release-soak.mjs",
+    "test:route-proof": "node scripts/verify-route-proof.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "lucide-react": "0.468.0",
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "22.13.1",
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.5",
+    "fake-indexeddb": "^6.2.4",
+    "jsdom": "^26.1.0",
+    "lighthouse": "^13.6.0",
+    "playwright": "^1.65.0",
+    "typescript": "5.7.3",
+    "vitest": "3.0.5"
+  }
+}

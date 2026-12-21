@@ -1,0 +1,5 @@
+// Reviewer-only logo test: preserve layout while hiding the wordmark in screenshots.
+import {mkdir,writeFile} from 'node:fs/promises';
+import {withPreview,launchBrowser} from './qa-runtime.mjs';
+const dir='docs/next-phase/screenshots/type-identity';await mkdir(dir,{recursive:true});const results=[];
+await withPreview(async base=>{const browser=await launchBrowser('chromium');try{for(const width of [390,1440]){const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await page.goto(base,{waitUntil:'networkidle'});await page.getByLabel('Select study route').waitFor();await page.evaluate(()=>document.fonts.ready);await page.locator('.wordmark').evaluate(e=>e.style.visibility='hidden');await page.screenshot({path:`${dir}/${width}-without-name.png`});results.push({width,heading:await page.locator('h1').textContent(),label:'Reviewer-only name hidden, unchanged layout; recognition is a qualitative judgement'});await page.close();}}finally{await browser.close();}});await writeFile(`${dir}/results.json`,JSON.stringify(results,null,2));

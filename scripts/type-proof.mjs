@@ -1,0 +1,5 @@
+// Dev-only specimen proof; invoke QA_MODE=dev node scripts/type-proof.mjs.
+import {mkdir,writeFile} from 'node:fs/promises';
+import {launchBrowser,withPreview} from './qa-runtime.mjs';
+const dir='docs/next-phase/screenshots/type-specimen',results=[];await mkdir(dir,{recursive:true});
+await withPreview(async base=>{for(const engine of ['chromium','webkit']){let b;try{b=await launchBrowser(engine);for(const width of [360,390,430,768,1024,1440]){const p=await b.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await p.goto(new URL('type-specimen/',base).href,{waitUntil:'networkidle'});await p.getByRole('heading',{name:'Bus Dividend / type proof'}).waitFor();await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${dir}/${engine}-${width}.png`,fullPage:true});results.push({engine,width,...await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth}))});await p.close();}}catch(e){results.push({engine,blocker:String(e)});}finally{if(b)await b.close();}}});await writeFile('docs/next-phase/type-run/specimen-results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));

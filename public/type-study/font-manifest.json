@@ -1,0 +1,64 @@
+[
+  {
+    "family": "Fraunces",
+    "weights": [
+      600
+    ],
+    "bytes": 30768,
+    "latin_digits_currency_verified": true,
+    "license": "SIL Open Font License 1.1",
+    "format": "WOFF2",
+    "source": "https://github.com/google/fonts/tree/main/ofl/fraunces"
+  },
+  {
+    "family": "Source Sans 3",
+    "weights": [
+      400,
+      600,
+      700
+    ],
+    "bytes": 224616,
+    "latin_digits_currency_verified": true,
+    "license": "SIL Open Font License 1.1",
+    "format": "WOFF2",
+    "source": "https://github.com/google/fonts/tree/main/ofl/sourcesans3"
+  },
+  {
+    "family": "Archivo",
+    "weights": [
+      400,
+      600,
+      700,
+      800
+    ],
+    "bytes": 110580,
+    "latin_digits_currency_verified": true,
+    "license": "SIL Open Font License 1.1",
+    "format": "WOFF2",
+    "source": "https://github.com/google/fonts/tree/main/ofl/archivo"
+  },
+  {
+    "family": "Barlow Condensed",
+    "weights": [
+      700
+    ],
+    "bytes": 33092,
+    "latin_digits_currency_verified": true,
+    "license": "SIL Open Font License 1.1",
+    "format": "WOFF2",
+    "source": "https://github.com/google/fonts/tree/main/ofl/barlowcondensed"
+  },
+  {
+    "family": "Barlow",
+    "weights": [
+      400,
+      600,
+      700
+    ],
+    "bytes": 99044,
+    "latin_digits_currency_verified": true,
+    "license": "SIL Open Font License 1.1",
+    "format": "WOFF2",
+    "source": "https://github.com/google/fonts/tree/main/ofl/barlow"
+  }
+]
