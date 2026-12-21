@@ -6,6 +6,12 @@
 
 A Next.js audit workbench for comparing NYC bus speeds around recorded ACE camera-program launches. It uses official observations, exports a reproducible evidence package, and makes the limits of observational attribution explicit.
 
+## What you can learn in one minute
+
+Pick **M15 SBS** and compare weekday speeds in the two displayed windows. Then change the comparison window and inspect which rows and dates support the headline. Before-and-after evidence can show what changed, but by itself it can’t tell you why.
+
+**Inspect the evidence:** [Source register](SOURCES.md) · [Data provenance](public/data/SOURCES.md) · [Validation notes](docs/validation.md) · [Exportable source](public/engineering/bus-dividend-nextjs-source.zip). This GitHub snapshot matches the v13 release source; the hosted app has separate access settings. The bundled evidence makes the repo useful even without portal access.
+
 ## Run
 
 Requires Node 20.9 or newer. The build was checked with Node 24.22.1. Dependencies are locked in package-lock.json.
