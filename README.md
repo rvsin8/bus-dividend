@@ -1,16 +1,18 @@
-# Bus Dividend NYC
+# Bus Dividend
 
-![Bus Dividend’s NYC bus-speed comparison for M15 SBS showing before and after periods and a causality caveat](docs/screenshots/bus-dividend-v13-overview.png)
+<img src="public/bus-editorial.webp" width="200" align="right" alt="Bus Dividend’s illustrated New York bus">
 
-*Bus Dividend v13, with the M15 SBS comparison loaded. The before-and-after numbers describe the selected windows; they do not isolate the effect of camera enforcement.*
+**Did the bus get faster? Start with one route.**
 
-A Next.js audit workbench for comparing NYC bus speeds around recorded ACE camera-program launches. It uses official observations, exports a reproducible evidence package, and makes the limits of observational attribution explicit.
+On the M15 SBS, weekday buses averaged **7.63 mph** in March–May 2024 and **7.43 mph** in September–November 2024. The second window was slower. That tells us what happened in those windows, **not** whether the cameras caused it.
 
-## What you can learn in one minute
+I built this because I wanted a reader to be able to click past the headline and see which route, dates, and source rows produced it. Try switching from the before-and-after window to a matched-month comparison. The question stays the same; what you can responsibly say may not.
 
-Pick **M15 SBS** and compare weekday speeds in the two displayed windows. Then change the comparison window and inspect which rows and dates support the headline. Before-and-after evidence can show what changed, but by itself it can’t tell you why.
+![Bus Dividend’s loaded M15 SBS comparison and attribution warning](docs/screenshots/bus-dividend-v13-overview.png)
 
-**Inspect the evidence:** [Source register](SOURCES.md) · [Data provenance](public/data/SOURCES.md) · [Validation notes](docs/validation.md) · [Exportable source](public/engineering/bus-dividend-nextjs-source.zip). This GitHub snapshot matches the v13 release source; the hosted app has separate access settings. The bundled evidence makes the repo useful even without portal access.
+[Where the numbers come from](SOURCES.md) · [Data inputs](public/data/SOURCES.md) · [Checks and limitations](docs/validation.md)
+
+This is the v13 Next.js source snapshot. The hosted workbench has separate access settings.
 
 ## Run
 
