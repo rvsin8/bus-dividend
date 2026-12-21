@@ -1,5 +1,9 @@
 # Bus Dividend NYC
 
+![Bus Dividend’s NYC bus-speed comparison for M15 SBS showing before and after periods and a causality caveat](docs/screenshots/bus-dividend-v13-overview.png)
+
+*Bus Dividend v13, with the M15 SBS comparison loaded. The before-and-after numbers describe the selected windows; they do not isolate the effect of camera enforcement.*
+
 A Next.js audit workbench for comparing NYC bus speeds around recorded ACE camera-program launches. It uses official observations, exports a reproducible evidence package, and makes the limits of observational attribution explicit.
 
 ## Run
