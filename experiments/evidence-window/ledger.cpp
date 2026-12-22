@@ -15,9 +15,11 @@ namespace fs = std::filesystem;
 struct Total {
     double miles{}, hours{};
     int count{};
+    unsigned strata{};
     double mph() const { return hours > 0 ? miles / hours : 0; }
-    void add(const Total& x) { miles += x.miles; hours += x.hours; count += x.count; }
+    void add(const Total& x) { miles += x.miles; hours += x.hours; count += x.count; strata |= x.strata; }
 };
+constexpr unsigned peak = 1, off = 2;
 struct Row { std::string month, day, period; Total total; };
 struct Choice { std::string key, label; };
 const std::array days{Choice{"1","Weekday"}, Choice{"2","Weekend"}};
@@ -53,6 +55,9 @@ std::vector<Row> load(const fs::path& path) {
             || std::string{} != [&in] {std::string extra; in >> extra; return extra;}()
             || !std::isfinite(r.total.miles) || !std::isfinite(r.total.hours) || r.total.miles<0 || r.total.hours<=0)
             throw std::runtime_error("invalid projected row");
+        if (r.period=="peak") r.total.strata=peak;
+        else if (r.period=="off") r.total.strata=off;
+        else throw std::runtime_error("invalid projected period");
         r.total.count = 1;
         rows.push_back(r);
     }
@@ -65,14 +70,22 @@ std::string render(const std::vector<Row>& rows, const Choice& day, const Choice
     for (const auto& r:rows) {
         if (r.day==day.key && (period.key=="all" || r.period==period.key)) buckets[r.month].add(r.total);
     }
-    bool covered=true;
+    const unsigned required=period.key=="all" ? peak|off : period.key=="peak" ? peak : off;
+    const auto complete=[required](const Total& t){return (t.strata & required)==required;};
+    const auto missing=[required](const Total& t) {
+        const unsigned absent=required & ~t.strata;
+        if (absent==(peak|off)) return "peak and off-peak";
+        return absent==peak ? "peak" : "off-peak";
+    };
+    std::vector<std::string> gaps;
     Total pre, post;
     double scale=10;
     for (auto i=0u;i<after.size();++i) {
         const auto b=buckets[before[i]], a=buckets[after[i]];
-        covered &= b.count>0 && a.count>0;
+        if (!complete(b)) gaps.push_back(monthName(before[i]) + " (" + missing(b) + ")");
+        if (!complete(a)) gaps.push_back(monthName(after[i]) + " (" + missing(a) + ")");
         pre.add(b); post.add(a);
-        scale=std::max({scale,b.mph(),a.mph()});
+        scale=std::max({scale,complete(b)?b.mph():0.,complete(a)?a.mph():0.});
     }
     std::ostringstream h;
     auto group = [&](const char* name,const auto& opts,const Choice& current,const auto& link) {
@@ -91,13 +104,17 @@ std::string render(const std::vector<Row>& rows, const Choice& day, const Choice
     h<<"</nav><div class=\"columns\"><section id=\"evidence\" aria-labelledby=\"evidence-title\" tabindex=\"-1\">"
       <<"<h2 id=\"evidence-title\">Monthly evidence</h2><p>"<<day.label<<" · "<<period.label<<". "
       <<(baseline.key=="near"?"Rows align by window position, not calendar month.":"Rows align by calendar month, one year apart.")<<"</p>";
-    const auto measure=[](const Total& t){return t.count?decimal(t.mph())+" mph":"No row";};
+    const auto measure=[&](const Total& t) -> std::string {
+        if (!t.count) return "No row";
+        if (!complete(t)) return std::string("Missing ") + missing(t);
+        return decimal(t.mph()) + " mph";
+    };
     for(auto i=0u;i<after.size();++i) {
         const auto b=buckets[before[i]],a=buckets[after[i]];
         h<<"<div class=\"runline\"><div class=\"runhead\"><span>○ "<<monthName(before[i])<<" · "<<measure(b)
          <<"</span><span>◆ "<<monthName(after[i])<<" · "<<measure(a)<<"</span></div><div class=\"track\" aria-hidden=\"true\">";
-        if(b.count) h<<"<span class=\"dot\" style=\"--x:"<<decimal(100*b.mph()/scale)<<"%\"></span>";
-        if(a.count) h<<"<span class=\"dot after\" style=\"--x:"<<decimal(100*a.mph()/scale)<<"%\"></span>";
+        if(complete(b)) h<<"<span class=\"dot\" style=\"--x:"<<decimal(100*b.mph()/scale)<<"%\"></span>";
+        if(complete(a)) h<<"<span class=\"dot after\" style=\"--x:"<<decimal(100*a.mph()/scale)<<"%\"></span>";
         h<<"</div></div>";
     }
     h<<"<div class=\"scale\" aria-hidden=\"true\"><span>0 mph</span><span>"<<decimal(scale)<<" mph</span></div>"
@@ -113,8 +130,15 @@ std::string render(const std::vector<Row>& rows, const Choice& day, const Choice
      <<"of monthly speeds. If a selected month is missing, the change is withheld.</p></details></section>"
      <<"<aside aria-labelledby=\"readout-title\"><h2 id=\"readout-title\">What can we say?</h2><div class=\"stamp\">"
      <<"<span class=\"label\">Observed route-level change</span><strong id=\"delta\">";
-    if(covered) h<<decimal(post.mph()-pre.mph(),true)<<" mph</strong><p>"<<decimal(pre.mph())<<" mph before · "<<decimal(post.mph())<<" mph after</p>";
-    else h<<"Not enough data</strong><p>At least one selected month has no matching source row.</p>";
+    if(gaps.empty()) h<<decimal(post.mph()-pre.mph(),true)<<" mph</strong><p>"<<decimal(pre.mph())<<" mph before · "<<decimal(post.mph())<<" mph after</p>";
+    else {
+        h<<"Not enough data</strong><p>Missing selected time strata: ";
+        for (size_t i=0;i<gaps.size();++i) {
+            if (i) h<<"; ";
+            h<<gaps[i];
+        }
+        h<<".</p>";
+    }
     h<<"<p>This is a comparison, not a camera-effect estimate.</p></div><div class=\"missing\"><span class=\"label\">Missing dimension</span>"
      <<"<h3>No direction-level estimate</h3><p>The source behind these windows does not split route speeds by direction. A paired "
      <<"direction claim needs the same timepoints, direction, service day and hour in both windows. The separate street-context map "

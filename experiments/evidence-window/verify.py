@@ -46,6 +46,27 @@ def main(source):
         subprocess.run(["sh", home/"build.sh", missing, temp/"incomplete"], check=True)
         result = (temp/"incomplete"/"index.html").read_text()
         assert "Not enough data" in result and "No row" in result and "mph before" not in result
-    print("12 source-backed window/stratum checks, navigation targets, and missing-month withholding passed.")
+        for missing_period, missing_key, present_key in [
+            ("Peak", "peak", "off"), ("Off-Peak", "off", "peak")
+        ]:
+            data["speed_rows"] = [row for row in all_rows if not (
+                row["route_id"] == route and row["month"][:7] == "2024-09"
+                and row["day_type"] == "1" and row["period"] == missing_period
+            )]
+            partial = temp/"partial.json"
+            partial.write_text(json.dumps(data))
+            outlet = temp/missing_key
+            subprocess.run(["sh", home/"build.sh", partial, outlet], check=True)
+            for suffix, all_name in [("near", "index"), ("year", "1-all-year")]:
+                for stem in [all_name, f"1-{missing_key}-{suffix}"]:
+                    doc = (outlet/f"{stem}.html").read_text()
+                    assert 'id="delta">Not enough data' in doc, stem
+                    assert f"Sep 2024 ({missing_period.lower()})" in doc, stem
+                    assert "mph before" not in doc, stem
+                for stem in [f"1-{present_key}-{suffix}", f"2-all-{suffix}"]:
+                    assert (outlet/f"{stem}.html").read_bytes() == (
+                        temp/"site"/f"{stem}.html"
+                    ).read_bytes(), stem
+    print("12 source-backed comparisons; navigation, missing-month, and partial-month checks passed.")
 if __name__ == "__main__":
     main(Path(sys.argv[1]).resolve())
