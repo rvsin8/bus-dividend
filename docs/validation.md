@@ -1,6 +1,12 @@
 # Release validation
 
-November 8, 2026.
+November 8, 2026 (historical validation of the earlier snapshot; do not interpret the original counts below as the current bundled data).
+
+## Current snapshot inventory (December 22, 2026 check)
+
+The bundled snapshot was retrieved November 11, 2026 02:19:48 UTC; the checked revision was `2f67883ccc62dfb0c1b283a62645f70c5dccbbb1`. Reading the actual JSON gives 78 declared route IDs (all distinct), 14,686 monthly strata (January 2023–September 2026), 99 dated program records (78 ACE, 21 ABLE), and 1,117 September 2026 Tuesday 08:00 segment observations. All monthly rows independently matched `total_mileage / total_operating_time` to their saved `average_speed` and no duplicate month/borough/day-type/trip-type/route/period keys were found. M15+ weekday March–May 2024 (6 strata) yields 7.625240874 mph, and September–November 2024 (6 strata) yields 7.431900727 mph, consistent with the rounded README example. The generated source register reports snapshot fingerprint `20af4df22000f606ee4833d8a32746190e255818730a58b881611cfb829d6f6f`. This was an inventory/arithmetic check, not a fresh app build, browser test, or new live-data refresh.
+
+## November 8 release evidence
 
 | Check | Observed result |
 | --- | --- |

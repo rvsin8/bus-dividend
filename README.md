@@ -36,7 +36,7 @@ Next.js 16.4.5 App Router exports the app to `out/`. The hosted release serves t
 
 ## What works
 
-- Ten study routes, four candidate comparison routes, and source-linked ACE/ABLE dates.
+- The bundled snapshot declares 78 distinct route identifiers and source-linked ACE/ABLE dates. Eligible displayed comparisons depend on the selected coverage and analysis settings.
 - Borough/search filters, sortable tables, route selection, and interactive monthly speed charts.
 - Before/after, matched calendar months from the prior year, and comparison-route sensitivity modes.
 - Three-, six-, and twelve-month windows, weekday/weekend strata, peak/off-peak selection, and launch-only versus 60-day warning rules.
@@ -49,7 +49,7 @@ Next.js 16.4.5 App Router exports the app to `out/`. The hosted release serves t
 
 ## Data and provenance
 
-The bundled snapshot includes 2,668 monthly speed strata, 99 program records (78 ACE and 21 ABLE), and 178 segment rows. Monthly speed data runs January 2023 through September 2026. The segment slice is September 2026, Tuesday at 08:00, and is descriptive context rather than the before/after outcome. The cohort was selected before ranking; this is not the full bus network.
+The November 11, 2026 bundled snapshot includes 14,686 monthly speed strata across 78 declared route identifiers, 99 program records (78 ACE and 21 ABLE), and 1,117 segment rows. Monthly speed data runs January 2023 through September 2026. The segment slice is September 2026, Tuesday at 08:00, and is descriptive context rather than the before/after outcome. The cohort was selected before ranking; this is not the full bus network.
 
 Official inputs:
 
