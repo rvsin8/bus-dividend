@@ -106,6 +106,8 @@ Latest measured results, actual screenshot reviews, known infrastructure limits 
 
 ## Complete audit handoff
 
+To independently replay the exported comparison CSV without a browser, see [Check an exported audit](docs/archive-audit.md). The offline checker verifies internal consistency, not source authenticity or causal attribution.
+
 Export report → Complete audit archive downloads a ZIP with report.html, route-comparisons.csv, study.json and snapshot.json. Open report.html without a network connection. On another browser, use Saved audits → Import study JSON and choose the extracted study.json. The importer checks the original SHA-256, settings, route, notes and costs, and assigns a fresh local ID so existing audits are preserved. Open the imported audit to restore its evidence. Sources → Import snapshot JSON replaces only the analysis source, not notes/settings.
 
 Saved audits live in IndexedDB in this browser; each active tab recovers draft text and analysis preferences through sessionStorage, with the existing localStorage keys retained as the latest-browser fallback. There is no cloud notebook sync. A source refresh/import stays in memory until explicitly saved or exported. Unverifiable saved records stay stored and are excluded from the readable list with an unavailable notice. Browser storage can be cleared by the user/browser, so keep exported archives for durable handoff.
