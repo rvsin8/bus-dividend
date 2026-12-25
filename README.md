@@ -209,3 +209,9 @@ Use `QA_PREVIEW_LOG=/tmp/bus-preview.log` to avoid overwriting historical eviden
 For a same-origin local rollback, build the original v10 source in a separate checkout, then run `node scripts/rehearse-local-rollback.mjs /absolute/path/to/v10/out`. Release evidence and the next unfinished item are in `docs/next-phase/PROGRESS.md`.
 
 Physical iPhone check after candidate promotion: open the private site in Safari, select Q44 SBS and six-month windows, save an audit with a distinctive note, reload, then export it from Saved audits. In Files tap the ZIP to expand it. In a fresh Safari Private session import the extracted study.json and reopen it. Confirm the route, six-month setting, note and comparison values. Keep existing audits intact.
+
+## Segment run sheet (review)
+
+Open Routes to inspect the currently selected route’s saved MTA timepoint records. The independent two-stop diagrams deliberately do not join gaps into a continuous itinerary. The direction filter and stop-order/speed sorting never merge repeated source rows. Every speed bar starts at 0 mph and shares a ceiling calculated from all the selected route’s observations, including directions hidden by the filter. The adjacent map gives geographic context, not actual road-following geometry or bus-lane boundaries. The slice date, day and hour follow the imported snapshot. The original travel time, speed and trip-count source values remain untouched (speed and travel time display with one-decimal rounding); the monthly comparison, exports and archive verifier are unchanged.
+
+For example, the bundled M15 SBS has nine segment observations, six in direction N and three in direction S. Two direction-N records share reported order 6; each retains its own speed and trip sample. Use `npm test -- components/segment-ledger.test.tsx components/workbench.test.tsx` to replay the filter, sorting and route-switch checks.
