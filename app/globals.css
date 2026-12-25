@@ -208,3 +208,7 @@ html[data-explicit-route] .pending-opening {visibility:hidden}
 .source-date-note a {display:inline-flex;min-height:44px;align-items:center;text-decoration:underline; text-underline-offset:.16em; color:var(--burgundy, #6d193b)}
 
 @media (hover:hover) {html{scrollbar-gutter:stable}}
+
+/* Routes: give the evidence ledger room alongside its geographic context. */
+.segment-evidence-grid { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); }
+@media(max-width:1100px) { .segment-evidence-grid { grid-template-columns: minmax(0,1fr); } }
