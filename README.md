@@ -10,6 +10,10 @@ On the M15 SBS, weekday buses averaged **7.63 mph** in March–May 2024 and **7.
 
 I built this because I wanted a reader to be able to click past the headline and see which route, dates, and source rows produced it. Try switching from the before-and-after window to a matched-month comparison. The question stays the same; what you can responsibly say may not.
 
+![M15 SBS dispatch ledger: six included months, three excluded months, weighted miles and hours, and noncausal observed change](docs/figures/m15-dispatch-ledger.svg)
+
+[Read the full accessible data table and reproduce the figure](docs/figures/M15_DISPATCH_LEDGER.md).
+
 ![Bus Dividend’s loaded M15 SBS comparison and attribution warning](docs/screenshots/bus-dividend-v13-overview.png)
 
 [Where the numbers come from](SOURCES.md) · [Data inputs](public/data/SOURCES.md) · [Checks and limitations](docs/validation.md)

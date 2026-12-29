@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="790" viewBox="0 0 1240 790" role="img" aria-labelledby="title desc">
+<title id="title">M15 SBS dispatch ledger</title>
+<desc id="desc">Frozen November 11, 2026 data. March to May 2024 7.63 mph; September to November 7.43 mph; -2.5% descriptive change. ACE launch and warning months excluded. Prior ABLE in 2019; this is not a causal result.</desc>
+<rect x="0" y="0" width="1240" height="790" rx="0" fill="#fff9ec"/>
+<rect x="35" y="32" width="1170" height="117" rx="5" fill="#70293d"/>
+<rect x="50" y="47" width="160" height="87" rx="3" fill="#fff9ec"/>
+<text x="130" y="84" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="42" font-weight="700" text-anchor="middle">M15</text>
+<text x="130" y="116" fill="#70293d" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="middle">SELECT BUS</text>
+<text x="235" y="75" fill="#f4d5a8" font-family="DejaVu Sans Mono,sans-serif" font-size="18" font-weight="700" text-anchor="start">BUS DIVIDEND / DISPATCH LEDGER</text>
+<text x="235" y="115" fill="#fff9ec" font-family="DejaVu Sans,sans-serif" font-size="32" font-weight="700" text-anchor="start">Weekday service • 2024 comparison</text>
+<text x="1180" y="74" fill="#f4d5a8" font-family="DejaVu Sans Mono,sans-serif" font-size="13" font-weight="700" text-anchor="end">FROZEN SNAPSHOT</text>
+<text x="1180" y="104" fill="#fff9ec" font-family="DejaVu Sans Mono,sans-serif" font-size="21" font-weight="700" text-anchor="end">11 NOV 2026</text>
+<text x="35" y="183" fill="#70293d" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">BEFORE / THREE FULL MONTHS</text>
+<text x="455" y="183" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">EXCLUDED / LAUNCH + WARNING</text>
+<text x="855" y="183" fill="#70293d" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">AFTER / THREE FULL MONTHS</text>
+<rect x="35" y="205" width="120" height="177" rx="4" fill="#f9edcf" stroke="#d2b8a3"/>
+<path d="M40 253L150 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="95" y="239" fill="#70293d" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">MAR</text>
+<text x="95" y="307" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="35" font-weight="700" text-anchor="middle">7.74</text>
+<text x="95" y="331" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle">mph</text>
+<text x="95" y="360" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="14" font-weight="400" text-anchor="middle">2 strata</text>
+<rect x="165" y="205" width="120" height="177" rx="4" fill="#f9edcf" stroke="#d2b8a3"/>
+<path d="M170 253L280 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="225" y="239" fill="#70293d" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">APR</text>
+<text x="225" y="307" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="35" font-weight="700" text-anchor="middle">7.64</text>
+<text x="225" y="331" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle">mph</text>
+<text x="225" y="360" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="14" font-weight="400" text-anchor="middle">2 strata</text>
+<rect x="295" y="205" width="120" height="177" rx="4" fill="#f9edcf" stroke="#d2b8a3"/>
+<path d="M300 253L410 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="355" y="239" fill="#70293d" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">MAY</text>
+<text x="355" y="307" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="35" font-weight="700" text-anchor="middle">7.50</text>
+<text x="355" y="331" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle">mph</text>
+<text x="355" y="360" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="14" font-weight="400" text-anchor="middle">2 strata</text>
+<rect x="425" y="205" width="120" height="177" rx="4" fill="#ebe5da" stroke="#d2b8a3"/>
+<path d="M430 253L540 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="485" y="239" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">JUN</text>
+<text x="485" y="297" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="17" font-weight="700" text-anchor="middle">NOT IN</text>
+<text x="485" y="321" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="17" font-weight="700" text-anchor="middle">WINDOW</text>
+<text x="485" y="358" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="13" font-weight="400" text-anchor="middle">ACE launch</text>
+<rect x="555" y="205" width="120" height="177" rx="4" fill="#ebe5da" stroke="#d2b8a3"/>
+<path d="M560 253L670 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="615" y="239" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">JUL</text>
+<text x="615" y="297" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="17" font-weight="700" text-anchor="middle">NOT IN</text>
+<text x="615" y="321" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="17" font-weight="700" text-anchor="middle">WINDOW</text>
+<text x="615" y="358" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="13" font-weight="400" text-anchor="middle">warning rule</text>
+<rect x="685" y="205" width="120" height="177" rx="4" fill="#ebe5da" stroke="#d2b8a3"/>
+<path d="M690 253L800 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="745" y="239" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">AUG</text>
+<text x="745" y="297" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="17" font-weight="700" text-anchor="middle">NOT IN</text>
+<text x="745" y="321" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="17" font-weight="700" text-anchor="middle">WINDOW</text>
+<text x="745" y="358" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="13" font-weight="400" text-anchor="middle">warning rule</text>
+<rect x="815" y="205" width="120" height="177" rx="4" fill="#ead9dc" stroke="#d2b8a3"/>
+<path d="M820 253L930 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="875" y="239" fill="#70293d" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">SEP</text>
+<text x="875" y="307" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="35" font-weight="700" text-anchor="middle">7.20</text>
+<text x="875" y="331" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle">mph</text>
+<text x="875" y="360" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="14" font-weight="400" text-anchor="middle">2 strata</text>
+<rect x="945" y="205" width="120" height="177" rx="4" fill="#ead9dc" stroke="#d2b8a3"/>
+<path d="M950 253L1060 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="1005" y="239" fill="#70293d" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">OCT</text>
+<text x="1005" y="307" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="35" font-weight="700" text-anchor="middle">7.50</text>
+<text x="1005" y="331" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle">mph</text>
+<text x="1005" y="360" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="14" font-weight="400" text-anchor="middle">2 strata</text>
+<rect x="1075" y="205" width="120" height="177" rx="4" fill="#ead9dc" stroke="#d2b8a3"/>
+<path d="M1080 253L1190 253" stroke="#d2b8a3" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="1135" y="239" fill="#70293d" font-family="DejaVu Sans Mono,sans-serif" font-size="20" font-weight="700" text-anchor="middle">NOV</text>
+<text x="1135" y="307" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="35" font-weight="700" text-anchor="middle">7.58</text>
+<text x="1135" y="331" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle">mph</text>
+<text x="1135" y="360" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="14" font-weight="400" text-anchor="middle">2 strata</text>
+<path d="M35 399L1205 399" stroke="#70293d" stroke-width="2"/>
+<text x="35" y="426" fill="#30261e" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="700" text-anchor="start">Snapshot records ACE launch 20 Jun 2024; prior ABLE 7 Oct 2019.</text>
+<text x="35" y="451" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="start">The implementation month and warning months are excluded by the analysis rule, not a verified fine calendar.</text>
+<rect x="35" y="480" width="470" height="160" rx="4" fill="#f4e8d3" stroke="#d2b8a3"/>
+<rect x="735" y="480" width="470" height="160" rx="4" fill="#ead9dc" stroke="#d2b8a3"/>
+<text x="55" y="510" fill="#70293d" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" text-anchor="start">BEFORE · MARCH–MAY</text>
+<text x="55" y="555" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="39" font-weight="700" text-anchor="start">7.63 mph</text>
+<text x="55" y="590" fill="#30261e" font-family="DejaVu Sans Mono,sans-serif" font-size="18" font-weight="400" text-anchor="start">164,668.92 service miles</text>
+<text x="55" y="615" fill="#30261e" font-family="DejaVu Sans Mono,sans-serif" font-size="18" font-weight="400" text-anchor="start">÷ 21,595.24 operating hours</text>
+<text x="755" y="510" fill="#70293d" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" text-anchor="start">AFTER · SEPTEMBER–NOVEMBER</text>
+<text x="755" y="555" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="39" font-weight="700" text-anchor="start">7.43 mph</text>
+<text x="755" y="590" fill="#30261e" font-family="DejaVu Sans Mono,sans-serif" font-size="18" font-weight="400" text-anchor="start">151,891.56 service miles</text>
+<text x="755" y="615" fill="#30261e" font-family="DejaVu Sans Mono,sans-serif" font-size="18" font-weight="400" text-anchor="start">÷ 20,437.78 operating hours</text>
+<text x="620" y="528" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="16" font-weight="700" text-anchor="middle">CHANGE</text>
+<text x="620" y="577" fill="#70293d" font-family="DejaVu Sans Condensed,sans-serif" font-size="49" font-weight="700" text-anchor="middle">-2.5%</text>
+<text x="620" y="608" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle">descriptive</text>
+<path d="M35 660L1205 660" stroke="#70293d" stroke-width="2"/>
+<text x="35" y="694" fill="#70293d" font-family="DejaVu Sans Mono,sans-serif" font-size="15" font-weight="700" text-anchor="start">WHAT THIS SHOWS</text>
+<text x="35" y="725" fill="#30261e" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start">Slower in the after window. Not evidence that enforcement caused the decline.</text>
+<text x="35" y="751" fill="#68594f" font-family="DejaVu Sans,sans-serif" font-size="14" font-weight="400" text-anchor="start">Source: MTA Bus Speeds (cudb-vcni), camera program dates (ki2b-sg5y). Weighted miles ÷ hours; weekday, both periods.</text>
+<text x="35" y="774" fill="#68594f" font-family="DejaVu Sans Mono,sans-serif" font-size="13" font-weight="400" text-anchor="start">Snapshot SHA-256: 20af4df22000f606ee48… · independent research, not an MTA schedule or agency product.</text>
+</svg>
