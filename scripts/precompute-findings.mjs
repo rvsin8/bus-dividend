@@ -3,7 +3,7 @@ import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {gzipSync} from 'node:zlib';
+import {ensureGzip} from './ensure-gzip.mjs';
 import ts from 'typescript';
 
 // Run the same pure calculation as the reader UI over every publishable setting.
@@ -36,6 +36,6 @@ try{
     }
   }
   const ledger={schema:'nyc.bus-comparisons/1',sourceSHA256,routes,keyFields:['day','period','months','warningDays','methodOrControlRoute'],columns:['eligible','reason','beforeMph','afterMph','rawPercent','netPercent','beforeMiles','beforeHours','afterMiles','afterHours','firstBeforeMonth','firstAfterMonth'],comparisons};
-  await writeFile('public/data/published-comparisons.json.gz',gzipSync(JSON.stringify(ledger),{level:9}));
+  ensureGzip('public/data/published-comparisons.json.gz',Buffer.from(JSON.stringify(ledger)));
   console.log('Pinned '+routes.length+' routes across '+Object.keys(comparisons).length+' comparison settings.');
 }finally{await rm(directory,{recursive:true,force:true});}
