@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "next build --webpack",
-    "test": "node --max-old-space-size=256 node_modules/vitest/vitest.mjs run",
+    "test": "node --test scripts/ensure-gzip.test.mjs && node --max-old-space-size=256 node_modules/vitest/vitest.mjs run",
     "data:refresh": "python3 scripts/refresh-release.py",
     "lint": "node --max-old-space-size=256 node_modules/eslint/bin/eslint.js app components lib scripts --max-warnings=0",
     "typecheck": "node scripts/typecheck.mjs",
