@@ -51,7 +51,38 @@ describe('Workbench interactions',()=>{
  it('uses a static chart when reduced motion is requested',async()=>{vi.stubGlobal('matchMedia',vi.fn(()=>({matches:true})));await open();expect(document.querySelector('.chart-opening')).toBeNull();expect(screen.getByRole('slider',{name:'Inspect chart month'})).toBeTruthy();});
 
  it('recovers a valid draft even if analysis preferences are corrupted',async()=>{localStorage.setItem('bus-dividend-prefs','{invalid');localStorage.setItem('bus-dividend-draft',JSON.stringify({title:'Recovered despite corrupt prefs',note:'Keep this note.'}));const user=await open();await user.click(screen.getByRole('button',{name:'Save audit'}));expect((screen.getByLabelText('Audit title') as HTMLInputElement).value).toBe('Recovered despite corrupt prefs');expect((screen.getByLabelText('Analyst note') as HTMLTextAreaElement).value).toBe('Keep this note.');});
- it('reports unavailable draft storage without discarding the current writing',async()=>{const user=await open();vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw new Error('Storage unavailable');});await user.click(screen.getByRole('button',{name:'Save audit'}));await user.type(screen.getByLabelText('Analyst note'),'Keep in the open dialog.');expect(screen.getByText(/Draft recovery is unavailable/)).toBeTruthy();expect((screen.getByLabelText('Analyst note') as HTMLTextAreaElement).value).toBe('Keep in the open dialog.');});
+ it('reports unavailable draft storage without discarding the current writing',async()=>{
+   const user=await open();
+   const failing=vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw new Error('Storage unavailable');});
+   await user.click(screen.getByRole('button',{name:'Save audit'}));
+   const title=screen.getByLabelText('Audit title') as HTMLInputElement;
+   const initialTitle=title.value;
+   const note=screen.getByLabelText('Analyst note') as HTMLTextAreaElement;
+   await user.type(note,'Keep in the open dialog.');
+   expect(within(screen.getByRole('dialog')).getByText(/Draft recovery is unavailable/)).toBeTruthy();
+   expect(note.value).toBe('Keep in the open dialog.');
+   expect(document.activeElement).toBe(note);
+   expect(title.value).toBe(initialTitle);
+   failing.mockRestore();
+   await user.type(note,' Saved.');
+   expect(screen.queryByText(/Draft recovery is unavailable/)).toBeNull();
+   expect(JSON.parse(sessionStorage.getItem('bus-dividend-draft')!).note).toBe('Keep in the open dialog. Saved.');
+ });
+ it('sets initial focus without a later animation frame moving it back to the title',async()=>{
+   await open();
+   const frames:FrameRequestCallback[]=[];
+   vi.stubGlobal('requestAnimationFrame',(cb:FrameRequestCallback)=>frames.push(cb));
+   const trigger=screen.getByRole('button',{name:'Save audit'});
+   trigger.focus();
+   fireEvent.click(trigger);
+   expect(document.activeElement).toBe(screen.getByLabelText('Audit title'));
+   const note=screen.getByLabelText('Analyst note');
+   note.focus();
+   frames.slice().forEach(cb=>cb(performance.now()));
+   expect(document.activeElement).toBe(note);
+   fireEvent.keyDown(note,{key:'Escape'});
+   expect(document.activeElement).toBe(trigger);
+ });
 
  it('shows both comparison windows on the overview',async()=>{await open();const comparison=screen.getByRole('region',{name:'Selected route comparison'});expect(within(comparison).getByText('Before')).toBeTruthy();expect(within(comparison).getByText('After')).toBeTruthy();expect(comparison.textContent).toContain('7.63');expect(comparison.textContent).toContain('7.43');expect(comparison.textContent).toContain('does not isolate');});
  it('clears a stale success notice before opening another dialog',async()=>{const user=await open();await user.click(screen.getByRole('button',{name:'Copy view link'}));expect(await screen.findByText(/Analysis link copied/)).toBeTruthy();await user.click(screen.getByRole('button',{name:'Export report'}));expect(screen.queryByText(/Analysis link copied/)).toBeNull();expect(screen.getByRole('dialog',{name:'Export report'})).toBeTruthy();});
