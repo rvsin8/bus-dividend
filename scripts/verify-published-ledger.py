@@ -8,8 +8,10 @@ import gzip
 import hashlib
 import itertools
 import json
+import math
 from pathlib import Path
 
+from fetch_data import verify_pins
 from coverage_oracle import calendar_window, group_months, normalize, prior_year, read_source, window_values
 
 OPTIONS = ["before_after", "year_matched", "M1", "M5", "B48", "B49"]
@@ -17,16 +19,70 @@ FIELDS = ["eligible", "reason", "beforeMph", "afterMph", "rawPercent", "netPerce
           "beforeHours", "afterMiles", "afterHours", "firstBeforeMonth", "firstAfterMonth"]
 
 
+KEYS = ["day", "period", "months", "warningDays", "methodOrControlRoute"]
+
+
+def strict_json(raw):
+    def unique(entries):
+        result = {}
+        for key, value in entries:
+            if key in result:
+                raise ValueError(f"Ambiguous JSON key: {key}")
+            result[key] = value
+        return result
+
+    def finite(token):
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError(f"Non-finite number: {token}")
+        return value
+
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=finite, parse_float=finite)
+
+
+def check_bundle(data):
+    raw = (data / "snapshot.json").read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != (data / "snapshot.sha256").read_text().strip():
+        raise ValueError("Wrong snapshot fingerprint")
+    if gzip.decompress((data / "snapshot.json.gz").read_bytes()) != raw:
+        raise ValueError("The compressed snapshot served to readers differs from the source")
+    snapshot = strict_json(raw)
+    manifest = strict_json((data / "source-manifest.json").read_bytes())
+    if snapshot["schema"] != "bus-dividend.snapshot/1.0":
+        raise ValueError("Unknown snapshot schema")
+    # Reuse the source importer for byte counts, provider metadata, aliases,
+    # geography and exact observation lists. The calculations below stay separate.
+    if verify_pins(data) != digest:
+        raise ValueError("Mismatched source manifest")
+    files = {p.relative_to(data).as_posix() for p in (data / "raw").glob("*.json.gz")}
+    if files != {entry["file"] for entry in manifest["pulls"]}:
+        raise ValueError("Raw file set differs from the manifest")
+    counts = Counter(row["route_id"] for row in snapshot["speed_rows"])
+    for entry in manifest["routes"]:
+        route = entry["route"]
+        matched = snapshot["route_crosswalk"].get(route)
+        if matched != entry["matchedRouteId"] or counts[matched] != entry["sourceRowCount"]:
+            raise ValueError(f"Wrong crosswalk or observation count for {route}")
+    return digest, snapshot["study_routes"], len(files)
+
+
 def verify(data):
     payload = (data / "published-comparisons.json.gz").read_bytes()
-    ledger = json.loads(gzip.decompress(payload))
-    snapshot_sha = hashlib.sha256((data / "snapshot.json").read_bytes()).hexdigest()
+    ledger = strict_json(gzip.decompress(payload))
+    if ledger["schema"] != "nyc.bus-comparisons/1" or ledger["keyFields"] != KEYS:
+        raise ValueError("Published ledger schema or key order changed")
+    snapshot_sha, routes, pulls = check_bundle(data)
+    if ledger["routes"] != routes:
+        raise ValueError("Row order differs from the reader's route list")
     if ledger["sourceSHA256"] != snapshot_sha:
         raise ValueError("The precomputed ledger belongs to a different snapshot")
     speeds, speed_sha = read_source(data, "monthly-speeds")
     events, register_sha = read_source(data, "camera-register")
     launches = {normalize(e["route"]): date.fromisoformat(e["implementation_date"][:10])
                 for e in events if e["program"] == "ACE"}
+    if len(launches) != sum(e["program"] == "ACE" for e in events):
+        raise ValueError("Duplicate launch after route normalization")
     if set(ledger["routes"]) != set(launches) or len(ledger["routes"]) != len(launches):
         raise ValueError("Ledger route IDs do not match the official ACE register")
     if ledger["columns"] != FIELDS:
@@ -94,7 +150,7 @@ def verify(data):
             reasons[reason.split(" · ")[0]] += 1
     if set(ledger["comparisons"]) != settings:
         raise ValueError("Ledger contains untested or missing settings")
-    return {"passed": True, "routes": len(launches), "settings": len(settings), "rows": rows_checked,
+    return {"passed": True, "pinnedDownloads": pulls, "routes": len(launches), "settings": len(settings), "rows": rows_checked,
             "fieldsPerRow": len(FIELDS), "statuses": dict(reasons), "snapshotSha256": snapshot_sha,
             "compressedLedgerSha256": hashlib.sha256(payload).hexdigest(),
             "officialMonthlyBytesSha256": speed_sha, "officialRegisterBytesSha256": register_sha}
@@ -103,9 +159,12 @@ def verify(data):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
-    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--output", type=Path, help="Optional JSON receipt. Defaults to stdout.")
     args = p.parse_args()
     result = verify(args.data)
+    if args.output is None:
+        print(json.dumps(result, indent=2))
+        raise SystemExit(0)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(f'{result["rows"]} route/setting rows × {result["fieldsPerRow"]} fields match independently.')

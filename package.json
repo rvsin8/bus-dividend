@@ -6,6 +6,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build --webpack",
     "test": "node --test scripts/ensure-gzip.test.mjs && node --max-old-space-size=256 node_modules/vitest/vitest.mjs run",
+    "verify:data": "python3 -B scripts/verify-published-ledger.py --data public/data",
     "data:refresh": "python3 scripts/refresh-release.py",
     "lint": "node --max-old-space-size=256 node_modules/eslint/bin/eslint.js app components lib scripts --max-warnings=0",
     "typecheck": "node scripts/typecheck.mjs",

@@ -10,6 +10,20 @@ A source-linked workbench for evaluating changes in New York City bus speeds aro
 
 ![Archived v13 workbench overview; captured before the December dispatch-ledger update](docs/screenshots/bus-dividend-v13-overview.png)
 
+## Check the published data offline
+
+Run `npm run verify:data` with Python 3.12 and npm. It uses only the Python standard library. The check recomputes the comparison rows from the saved source observations and confirms that the files a reader receives match those pins. To verify a built export, run `python3 scripts/verify-published-ledger.py --data out/data`.
+
+| November 11 edition | Count |
+|---|---:|
+| Source downloads checked | 90 |
+| Route and setting pairs (78 × 216) | 16,848 |
+| Complete monthly panels | 10,557 |
+| Incomplete panels | 5,355 |
+| Year-matched baselines overlapping launch | 936 |
+
+Each pair has 12 published fields. A missing value stays unavailable. The checks catch swapped key order, a stale compressed snapshot, changed source files and missing comparisons replaced with zeros. Use `python3 -B -m unittest discover -s scripts -p 'test*.py'` for the regression suite. These tests establish consistency with the frozen edition. They cannot verify later agency revisions.
+
 ## Run
 
 Node 20.9+; locked dependencies.
